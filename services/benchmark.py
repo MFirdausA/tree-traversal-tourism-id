@@ -27,24 +27,23 @@ def jalankan_traversal_tunggal(
     root: Optional[Node],
     metode: str,
     jenis_traversal: str,
-    simpan_hasil: bool,
     hasil: List[InfoWisata],
 ) -> int:
     """Memilih dan mengeksekusi fungsi traversal sesuai metode dan jenisnya."""
     if metode == "Rekursif":
         if jenis_traversal == "Preorder":
-            return preorder_rekursif(root, simpan_hasil, hasil)
+            return preorder_rekursif(root, hasil)
         elif jenis_traversal == "Inorder":
-            return inorder_rekursif(root, simpan_hasil, hasil)
+            return inorder_rekursif(root, hasil)
         else:
-            return postorder_rekursif(root, simpan_hasil, hasil)
+            return postorder_rekursif(root, hasil)
     else:
         if jenis_traversal == "Preorder":
-            return preorder_iteratif(root, simpan_hasil, hasil)
+            return preorder_iteratif(root, hasil)
         elif jenis_traversal == "Inorder":
-            return inorder_iteratif(root, simpan_hasil, hasil)
+            return inorder_iteratif(root, hasil)
         else:
-            return postorder_iteratif(root, simpan_hasil, hasil)
+            return postorder_iteratif(root, hasil)
 
 
 def ukur_rata_rata_waktu(
