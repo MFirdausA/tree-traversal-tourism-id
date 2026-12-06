@@ -61,7 +61,7 @@ def ukur_rata_rata_waktu(
         for _ in range(ulang):
             t_mulai = time.perf_counter_ns()
             total_visited = jalankan_traversal_tunggal(
-                root, metode, jenis_traversal, False, dummy_hasil
+                root, metode, jenis_traversal, dummy_hasil
             )
             t_selesai = time.perf_counter_ns()
             total_ns += t_selesai - t_mulai

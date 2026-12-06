@@ -126,7 +126,7 @@ if tombol_jalankan or "hasil_tubes" not in st.session_state:
     status_katalog = "Sukses"
     try:
         total_visited = jalankan_traversal_tunggal(
-            root, pilihan_metode, pilihan_traversal, True, katalog_hasil
+            root, pilihan_metode, pilihan_traversal, katalog_hasil
         )
     except RecursionError:
         total_visited = 0
