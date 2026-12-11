@@ -9,18 +9,15 @@ from services.benchmark import (
 )
 from services.dataset_loader import load_and_scale_dataset
 
-# Menaikkan batas rekursi Python agar mampu menguji n = 10.000 pada Worst-Case Skewed Tree
 sys.setrecursionlimit(30000)
 
 st.set_page_config(
-    page_title="Tubes AKA — Binary Tree Traversal O(n)",
-    page_icon="🌳",
+    page_title="Binary Tree Traversal",
     layout="wide",
 )
 
 
 def render_html_table(rows: list[dict], max_height: int = 380) -> None:
-    """Merender tabel HTML responsif tanpa bergantung pada pandas maupun pyarrow."""
     if not rows:
         st.warning("Tidak ada data untuk ditampilkan.")
         return
@@ -52,11 +49,7 @@ def render_html_table(rows: list[dict], max_height: int = 380) -> None:
     """
     st.markdown(table_html, unsafe_allow_html=True)
 
-
-# ==========================================
-# FITUR 1: ANTARMUKA UTAMA
-# ==========================================
-st.title("🌳 Analisis Kompleksitas Algoritma: Traversal Pohon Biner O(n)")
+st.title("Traversal Pohon Biner")
 st.markdown(
     """
     **Studi Kasus:** Navigasi Katalog Hierarki Wilayah Wisata (*Provinsi > Kabupaten/Kota > Destinasi*) 
@@ -64,11 +57,8 @@ st.markdown(
     """
 )
 
-# ==========================================
-# FITUR 2 & 3: SIDEBAR PILIHAN METODE & INPUT SIZE
-# ==========================================
 with st.sidebar:
-    st.header("⚙️ Parameter Pengujian")
+    st.header("Parameter Pengujian")
 
     pilihan_metode = st.radio(
         "1. Pilih Metode Eksekusi (Katalog):",
@@ -110,12 +100,9 @@ with st.sidebar:
     )
 
     tombol_jalankan = st.button(
-        "🚀 Jalankan Analisis & Benchmark", type="primary", use_container_width=True
+        "Jalankan Analisis & Benchmark", type="primary", use_container_width=True
     )
 
-# ==========================================
-# EKSEKUSI & PENYIMPANAN KE SESSION STATE
-# ==========================================
 if tombol_jalankan or "hasil_tubes" not in st.session_state:
     data_wisata, sumber_dataset = load_and_scale_dataset(
         "data/tourism_with_id.csv", input_n, pilihan_skenario
@@ -158,7 +145,6 @@ st.info(
     f"**Sumber Data Aktif:** {state['sumber_dataset']} | **Skenario Uji:** `{state['skenario']}`"
 )
 
-# Ringkasan Metrik Struktur Pohon
 col1, col2, col3, col4 = st.columns(4)
 jml_prov = sum(1 for x in state["katalog_hasil"] if x.level == "PROVINSI")
 jml_kab = sum(1 for x in state["katalog_hasil"] if x.level == "KABUPATEN")
@@ -171,10 +157,7 @@ col4.metric("Jumlah Destinasi (n)", f"{jml_dest:,}")
 
 st.divider()
 
-# ==========================================
-# FITUR 4 & 5: TABEL & GRAFIK PERBANDINGAN RUNNING TIME
-# ==========================================
-st.subheader(f"📊 Perbandingan Efisiensi: {state['traversal']} Iteratif vs Rekursif")
+st.subheader(f"Perbandingan Efisiensi: {state['traversal']} Iteratif vs Rekursif")
 
 rows_bench = [
     {
@@ -199,7 +182,6 @@ with col_grafik:
     ukuran_x = [r.ukuran_n for r in state["tabel_benchmark"]]
     waktu_iter_y = [r.waktu_iteratif_us for r in state["tabel_benchmark"]]
 
-    # Filter titik valid untuk rekursif jika terjadi RecursionError di n besar
     rek_x = [
         r.ukuran_n
         for r in state["tabel_benchmark"]
@@ -236,11 +218,8 @@ with col_grafik:
 
 st.divider()
 
-# ==========================================
-# NAVIGASI KATALOG DESTINASI HASIL TRAVERSAL
-# ==========================================
 st.subheader(
-    f"🗺️ Hasil Penelusuran Katalog ({state['traversal']} — Mode {state['metode']})"
+    f"Hasil Penelusuran Katalog ({state['traversal']} — Mode {state['metode']})"
 )
 
 if state["status_katalog"] != "Sukses":

@@ -6,7 +6,6 @@ from adt.tree_node import InfoWisata
 
 
 def map_city_to_province(kota: str) -> str:
-    """Memetakan nama kota pada dataset Kaggle ke provinsinya."""
     k = kota.strip().lower()
     if k in {"bandung", "bogor", "bekasi", "depok", "cirebon", "garut"}:
         return "Jawa Barat"
@@ -22,7 +21,6 @@ def map_city_to_province(kota: str) -> str:
 
 
 def _get_fallback_dataset() -> List[InfoWisata]:
-    """Data sampel bawaan jika file data/tourism_with_id.csv belum tersedia."""
     sampel = [
         ("1", "Monumen Nasional", "Budaya", "Jakarta", 4.6, 20000),
         ("2", "Kota Tua", "Budaya", "Jakarta", 4.6, 0),
@@ -58,7 +56,6 @@ def _get_fallback_dataset() -> List[InfoWisata]:
 
 
 def _baca_csv_mentah(filepath: str) -> Tuple[List[InfoWisata], str]:
-    """Membaca file CSV Kaggle atau mengembalikan data fallback jika file tidak ditemukan."""
     kandidat_path = [filepath, "tourism_with_id.csv"]
     path_ditemukan = next((p for p in kandidat_path if os.path.exists(p)), None)
 
@@ -106,12 +103,6 @@ def _baca_csv_mentah(filepath: str) -> Tuple[List[InfoWisata], str]:
 def load_and_scale_dataset(
     filepath: str, target_n: int, skenario: str
 ) -> Tuple[List[InfoWisata], str]:
-    """
-    Menghasilkan tepat target_n elemen InfoWisata sesuai skenario:
-    - NORMAL: Mengikuti distribusi asli Provinsi & Kota pada dataset.
-    - BEST_CASE: Distribusi merata ke 10 Provinsi dan 50 Kota (cabang dangkal).
-    - WORST_CASE: Seluruh n destinasi dipusatkan pada 1 Provinsi & 1 Kota (right-skewed tree setinggi O(n)).
-    """
     data_asli, sumber_info = _baca_csv_mentah(filepath)
     jumlah_asli = len(data_asli)
     daftar_data: List[InfoWisata] = []

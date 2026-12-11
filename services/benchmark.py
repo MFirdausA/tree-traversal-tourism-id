@@ -29,7 +29,6 @@ def jalankan_traversal_tunggal(
     jenis_traversal: str,
     hasil: List[InfoWisata],
 ) -> int:
-    """Memilih dan mengeksekusi fungsi traversal sesuai metode dan jenisnya."""
     if metode == "Rekursif":
         if jenis_traversal == "Preorder":
             return preorder_rekursif(root, hasil)
@@ -49,10 +48,6 @@ def jalankan_traversal_tunggal(
 def ukur_rata_rata_waktu(
     root: Node, jenis_traversal: str, metode: str, ulang: int = 10
 ) -> Tuple[Optional[float], int, str]:
-    """
-    Mengukur rata-rata running time (mikrodetik) dari `ulang` kali eksekusi murni
-    tanpa pencetakan I/O agar kompleksitas waktu O(n) terukur akurat.
-    """
     total_ns = 0
     total_visited = 0
     dummy_hasil: List[InfoWisata] = []
@@ -79,7 +74,6 @@ def jalankan_benchmark_multi_ukuran(
     skenario: str,
     ulang: int = 10,
 ) -> List[RecordBenchmark]:
-    """Menjalankan pengujian perbandingan Iteratif vs Rekursif pada berbagai ukuran input n."""
     tabel_hasil: List[RecordBenchmark] = []
 
     for n in daftar_ukuran_n:

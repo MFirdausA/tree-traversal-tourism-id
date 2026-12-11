@@ -27,9 +27,8 @@ def preorder_iteratif(root: Node, q : List[InfoWisata]) -> int:
                 push(stack, rn.left)
                 
     return total
-    
-    
-# ==========================================
+
+
 def inorder_rekursif(root : Node, q:List[InfoWisata])-> int:
     if root is None:
         return 0
@@ -58,9 +57,6 @@ def inorder_iteratif(root : Node, q: List[InfoWisata]) -> int:
     return total
 
 
-# ==========================================
-# 3. POSTORDER TRAVERSAL (Left -> Right -> Root)
-# ==========================================
 def postorder_rekursif(root: Optional[Node], q: List[InfoWisata]) -> int:
     if root is None:
         return 0
